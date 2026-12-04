@@ -1,0 +1,653 @@
+{
+  "articles": [
+    {
+      "id": "1",
+      "categoryId": "1",
+      "title": "Understanding React Hooks",
+      "content": "Hooks let function components use React features such as state and effects. Call hooks at the top level of a component or custom hook, rather than inside conditions or loops. This keeps the order of hook calls consistent.\n\nuseState returns the current state and a setter. When the next value depends on the previous value, use a functional update such as setCount(previous => previous + 1). Effects are for synchronizing with external systems, not for every calculation.\n\nTry it yourself: Build a counter and then extract reusable behavior into a custom hook.",
+      "excerpt": "Learn how hooks connect state and behavior to function components.",
+      "authorId": "1",
+      "createdAt": "2024-06-01T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "const [count, setCount] = useState(0);"
+    },
+    {
+      "id": "2",
+      "categoryId": "1",
+      "title": "Managing State in React",
+      "content": "State represents information that changes over time and affects rendering. Keep state near the components that need it. If siblings need the same information, lift state to their closest common parent.\n\nAvoid storing values that can be calculated from existing props or state. For example, derive a filtered list during rendering instead of maintaining a second copy of the list. Update arrays and objects without mutating existing state.\n\nTry it yourself: Build a searchable list with a single search query state.",
+      "excerpt": "Choose the right place for state and avoid unnecessary duplication.",
+      "authorId": "2",
+      "createdAt": "2026-11-07T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "setCount(previous => previous + 1);"
+    },
+    {
+      "id": "3",
+      "categoryId": "1",
+      "title": "Working with React Effects",
+      "content": "Effects synchronize components with systems outside React, such as subscriptions or browser APIs. The dependency list describes reactive values used by the effect. Do not remove dependencies simply to prevent reruns.\n\nA cleanup function releases resources before a subsequent setup or unmount. Development Strict Mode may perform an additional setup and cleanup cycle to reveal missing cleanup. Not every state change needs an effect.\n\nTry it yourself: Try subscribing to an event and remove the listener in cleanup.",
+      "excerpt": "Understand synchronization, dependencies and effect cleanup.",
+      "authorId": "3",
+      "createdAt": "2026-11-13T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "useEffect(() => { return subscribe(); }, []);"
+    },
+    {
+      "id": "4",
+      "categoryId": "1",
+      "title": "Building Reusable React Components",
+      "content": "Components are reusable units of interface and behavior. Give each component a clear responsibility and pass information through props. Keep layout and data access separate when it makes the interface easier to understand.\n\nUse stable keys when rendering lists so React can match items across updates. Prefer composition over adding a large number of boolean configuration props. A component should remain understandable at its call site.\n\nTry it yourself: Extract a repeated article card into its own component.",
+      "excerpt": "Design small components with clear responsibilities and typed props.",
+      "authorId": "4",
+      "createdAt": "2026-11-19T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "<ArticleCard article={article} />"
+    },
+    {
+      "id": "5",
+      "categoryId": "1",
+      "title": "Understanding React Context",
+      "content": "Context lets descendants read a value provided by an ancestor. It is useful for shared concerns such as themes or demo authentication. It does not automatically replace all local state.\n\nConsumers update when the provided value changes. Keep unrelated concerns in separate contexts when appropriate. For simple components, passing props may still be the clearest option.\n\nTry it yourself: Create a context for a theme preference and consume it in a nested component.",
+      "excerpt": "Share application-level values without passing props through every layer.",
+      "authorId": "5",
+      "createdAt": "2026-11-25T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "const theme = useContext(ThemeContext);"
+    },
+    {
+      "id": "6",
+      "categoryId": "2",
+      "title": "JavaScript Array Methods",
+      "content": "map transforms each element into a new value, while filter selects elements matching a predicate. Both return new arrays. Use find when you need only the first matching item.\n\nreduce combines items into a single accumulated result. Provide an initial accumulator when possible. Choose a method that communicates the intended transformation rather than forcing every operation into reduce.\n\nTry it yourself: Filter a list of articles by category and map the results to titles.",
+      "excerpt": "Use map, filter and reduce to express collection transformations.",
+      "authorId": "6",
+      "createdAt": "2026-11-02T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "items.filter(item => item.active);"
+    },
+    {
+      "id": "7",
+      "categoryId": "2",
+      "title": "Promises and Async Await",
+      "content": "A promise represents an operation that may complete later. An async function returns a promise, and await suspends that function until the awaited promise settles. Other work can continue while it waits.\n\nUse try and catch to handle rejected promises. Independent requests can run concurrently with Promise.all, but that operation rejects if any input rejects. Choose concurrency based on the dependencies between tasks.\n\nTry it yourself: Fetch two independent resources and handle failures explicitly.",
+      "excerpt": "Write asynchronous code with readable control flow and error handling.",
+      "authorId": "1",
+      "createdAt": "2026-11-08T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "const data = await response.json();"
+    },
+    {
+      "id": "8",
+      "categoryId": "2",
+      "title": "Understanding JavaScript Closures",
+      "content": "A closure is a function together with access to variables from its lexical environment. An inner function can continue accessing outer variables after the outer function has returned.\n\nClosures are useful for callbacks, private state and function factories. They capture bindings rather than immutable snapshots of every value. In asynchronous code, consider which value a callback will observe when it eventually runs.\n\nTry it yourself: Write a function that creates independent counters.",
+      "excerpt": "Explore how functions retain access to their lexical environment.",
+      "authorId": "2",
+      "createdAt": "2026-11-14T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "const increment = () => ++count;"
+    },
+    {
+      "id": "9",
+      "categoryId": "2",
+      "title": "Modern JavaScript Destructuring",
+      "content": "Destructuring assigns values from arrays or object properties to variables. Object destructuring matches property names, while array destructuring uses positions. Defaults apply when a value is undefined.\n\nRest syntax collects remaining values. Spread syntax can create a shallow copy, but nested objects still share references. Be careful when updating deeply nested data.\n\nTry it yourself: Destructure article properties and create a copy with an updated title.",
+      "excerpt": "Extract values from objects and arrays with concise syntax.",
+      "authorId": "3",
+      "createdAt": "2026-11-20T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "const { title, excerpt } = article;"
+    },
+    {
+      "id": "10",
+      "categoryId": "2",
+      "title": "Handling Errors in JavaScript",
+      "content": "Exceptions interrupt normal execution until caught. Use Error objects to provide useful messages and stack traces. Handle failures where you can recover or explain the problem to the user.\n\nA fetch request can resolve even when the server responds with an HTTP error status. Check response.ok before consuming successful data. Avoid swallowing failures with empty catch blocks.\n\nTry it yourself: Implement a request helper that checks HTTP status and reports errors.",
+      "excerpt": "Make failures explicit and provide meaningful recovery paths.",
+      "authorId": "4",
+      "createdAt": "2026-11-26T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "throw new Error(\"Request failed\");"
+    },
+    {
+      "id": "11",
+      "categoryId": "3",
+      "title": "Getting Started with TypeScript",
+      "content": "TypeScript adds static type checking to JavaScript. It can infer many types from assigned values, so annotations are not required everywhere. Types help detect incompatible operations before execution.\n\nType information is generally erased during compilation and does not validate network data at runtime. Use runtime checks when receiving untrusted input. Avoid any when a useful type can be expressed.\n\nTry it yourself: Define an Article type and check that a sample object matches it.",
+      "excerpt": "Learn how static types describe JavaScript values.",
+      "authorId": "5",
+      "createdAt": "2026-11-03T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "const title: string = \"DevJournal\";"
+    },
+    {
+      "id": "12",
+      "categoryId": "3",
+      "title": "Interfaces and Type Aliases",
+      "content": "Interfaces and type aliases both describe object shapes. Type aliases can also represent unions and other type expressions. Choose a consistent approach that fits the kind of value being modeled.\n\nOptional properties may be absent, so code must account for undefined where appropriate. A discriminated union can represent distinct application states with different required fields.\n\nTry it yourself: Model request states so successful results always contain data.",
+      "excerpt": "Describe object shapes and alternatives with TypeScript.",
+      "authorId": "6",
+      "createdAt": "2026-11-09T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "type Status = \"idle\" | \"loading\" | \"error\";"
+    },
+    {
+      "id": "13",
+      "categoryId": "3",
+      "title": "TypeScript Generics in Practice",
+      "content": "Generics introduce type parameters that are supplied or inferred when a function or type is used. They let reusable code retain information about input and output types.\n\nConstraints limit which types are accepted when an operation requires certain properties. A generic parameter should express a meaningful relationship rather than merely replacing a concrete type.\n\nTry it yourself: Write a generic function that returns the first item of an array or undefined.",
+      "excerpt": "Preserve type relationships in reusable functions.",
+      "authorId": "1",
+      "createdAt": "2026-11-15T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "function identity<T>(value: T): T { return value; }"
+    },
+    {
+      "id": "14",
+      "categoryId": "3",
+      "title": "Type Narrowing and Guards",
+      "content": "Narrowing uses control flow to refine a value from a broad type to a more specific one. typeof, equality checks and discriminant properties are common tools.\n\nUnknown values require checks before use. A type assertion tells the compiler what you believe, but it does not perform validation. Prefer guards where the data shape is uncertain.\n\nTry it yourself: Accept an unknown input and safely extract a string title.",
+      "excerpt": "Use runtime conditions to refine broad static types.",
+      "authorId": "2",
+      "createdAt": "2026-11-21T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "if (typeof value === \"string\") { /* ... */ }"
+    },
+    {
+      "id": "15",
+      "categoryId": "3",
+      "title": "Typing React Component Props",
+      "content": "Props types document what a component accepts. Required properties must be supplied by callers, while optional properties need sensible handling. Function props can describe callbacks and their arguments.\n\nAvoid duplicating the same domain types across components. Import shared types with a type-only import when appropriate. Keep component-specific props separate from API response structures when their needs differ.\n\nTry it yourself: Create a typed article card component with an optional click callback.",
+      "excerpt": "Give components explicit and predictable input contracts.",
+      "authorId": "3",
+      "createdAt": "2026-11-27T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "type Props = { title: string };"
+    },
+    {
+      "id": "16",
+      "categoryId": "4",
+      "title": "Mastering CSS Flexbox",
+      "content": "Flexbox distributes space along a main axis and aligns items on a cross axis. flex-direction determines the axes, while justify-content and align-items control distribution and alignment.\n\nFlex items may need min-width: 0 to shrink when they contain long content. Use gap for spacing between items. Consider wrapping when elements cannot fit on a single line.\n\nTry it yourself: Build a responsive navigation row that wraps on narrow screens.",
+      "excerpt": "Arrange interface elements along a flexible one-dimensional axis.",
+      "authorId": "4",
+      "createdAt": "2026-11-04T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "display: flex;\ngap: 16px;"
+    },
+    {
+      "id": "17",
+      "categoryId": "4",
+      "title": "Responsive Layouts with CSS Grid",
+      "content": "Grid defines rows and columns for two-dimensional layouts. Fractional units divide available space, and minmax describes a range for track sizes. auto-fit can adapt the number of occupied tracks.\n\nChoose minimum sizes that fit narrow screens, or adjust them with a media query. Avoid assuming that a fixed number of columns will work on all devices. Test long titles as well as ordinary content.\n\nTry it yourself: Create an article grid and inspect its layout at several viewport widths.",
+      "excerpt": "Build flexible card grids without fixed column counts.",
+      "authorId": "5",
+      "createdAt": "2026-11-10T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));"
+    },
+    {
+      "id": "18",
+      "categoryId": "4",
+      "title": "Design Tokens with CSS Variables",
+      "content": "CSS custom properties let styles reference shared values. Define global tokens on :root and use more local overrides when components require them. Semantic names describe a purpose instead of a specific color.\n\nTokens make changes easier to propagate but do not guarantee accessibility. Check contrast and focus visibility separately. Keep the token collection small enough to remain understandable.\n\nTry it yourself: Create background, text and accent tokens for a dark interface.",
+      "excerpt": "Centralize colors, spacing and typography for consistent interfaces.",
+      "authorId": "6",
+      "createdAt": "2026-11-16T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "color: var(--color-primary);"
+    },
+    {
+      "id": "19",
+      "categoryId": "4",
+      "title": "Accessible User Interfaces",
+      "content": "Use semantic HTML and native controls whenever possible. Buttons represent actions, while links represent navigation. Provide accessible names for controls and labels for form inputs.\n\nKeyboard users need a visible focus indicator and a sensible navigation order. Do not rely solely on color to communicate errors or state. Test interactions with the keyboard as well as the pointer.\n\nTry it yourself: Navigate an article filter form without using a mouse.",
+      "excerpt": "Improve keyboard navigation and meaningful interaction feedback.",
+      "authorId": "1",
+      "createdAt": "2026-11-22T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": ":focus-visible { outline: 2px solid currentColor; }"
+    },
+    {
+      "id": "20",
+      "categoryId": "4",
+      "title": "Building a Dark UI",
+      "content": "Dark interfaces use distinct background, surface and text colors to establish hierarchy. Borders and spacing can separate sections without excessive visual decoration. Avoid treating every secondary label as low contrast.\n\nThe color-scheme property informs browsers about supported schemes for native controls. It does not automatically choose accessible custom colors. Verify text contrast and interactive states throughout the interface.\n\nTry it yourself: Style an article card using shared dark-theme tokens.",
+      "excerpt": "Create a readable dark interface with deliberate contrast and hierarchy.",
+      "authorId": "2",
+      "createdAt": "2026-11-28T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "color-scheme: dark;"
+    },
+    {
+      "id": "21",
+      "categoryId": "5",
+      "title": "Understanding REST APIs",
+      "content": "A resource-oriented HTTP API exposes data through addresses such as /articles. GET retrieves a representation, POST often creates a resource, PATCH applies partial updates and DELETE requests removal.\n\nStatus codes communicate results such as success, missing resources or invalid requests. A client should handle these outcomes rather than assuming every response contains successful data. REST involves more architectural constraints than CRUD alone.\n\nTry it yourself: Inspect the response from a local articles endpoint.",
+      "excerpt": "Explore resources, HTTP methods and meaningful response statuses.",
+      "authorId": "3",
+      "createdAt": "2026-11-05T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "GET /articles/1"
+    },
+    {
+      "id": "22",
+      "categoryId": "5",
+      "title": "Fetching Data from an API",
+      "content": "The fetch API returns a promise for an HTTP response. Reading the JSON body is another asynchronous operation. Check response.ok to detect unsuccessful HTTP statuses before processing data.\n\nAn interface should distinguish loading, success, empty results and failure. Abort requests when appropriate to avoid updating obsolete views. An API response is not guaranteed to match a TypeScript assertion.\n\nTry it yourself: Build a request helper for a local JSON API.",
+      "excerpt": "Request JSON data and handle loading and failure states.",
+      "authorId": "4",
+      "createdAt": "2026-11-11T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "const response = await fetch(\"/articles\");"
+    },
+    {
+      "id": "23",
+      "categoryId": "5",
+      "title": "Modeling Related JSON Data",
+      "content": "Related JSON collections can store references using identifiers. An article can reference a category and author, while a comment references an article and user. This reduces repeated information.\n\nA mock JSON server is not a relational database and does not provide the same integrity guarantees. Application logic and test data must keep references consistent. Decide how missing references should appear in the interface.\n\nTry it yourself: Connect a sample article to a category and author by ID.",
+      "excerpt": "Use identifiers to connect collections without duplicating entities.",
+      "authorId": "5",
+      "createdAt": "2026-11-17T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "\"categoryId\": \"1\""
+    },
+    {
+      "id": "24",
+      "categoryId": "5",
+      "title": "Implementing CRUD Operations",
+      "content": "CRUD stands for create, read, update and delete. In a typical HTTP API these operations map to methods such as POST, GET, PATCH or PUT, and DELETE. Exact behavior depends on the API contract.\n\nAfter a successful mutation, update the displayed data or fetch the latest representation. Handle failures without falsely reporting success. Real applications require server-side authorization for protected operations.\n\nTry it yourself: Create a temporary comment, edit it and delete it through a mock API.",
+      "excerpt": "Understand creating, reading, updating and deleting resources.",
+      "authorId": "6",
+      "createdAt": "2026-11-23T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "PATCH /comments/1"
+    },
+    {
+      "id": "25",
+      "categoryId": "5",
+      "title": "Environment Variables for Frontends",
+      "content": "Environment-specific configuration allows an application to use different API addresses in development and deployment. Vite exposes variables with the configured public prefix, commonly VITE_, to client code.\n\nClient-side variables are not secrets because users can inspect delivered code. Keep private credentials on a trusted server. Document required configuration in an example file and ignore local environment files as appropriate.\n\nTry it yourself: Configure a local API base URL and provide an example environment file.",
+      "excerpt": "Separate environment-specific configuration from application logic.",
+      "authorId": "1",
+      "createdAt": "2026-11-29T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "const apiUrl = import.meta.env.VITE_API_URL;"
+    },
+    {
+      "id": "26",
+      "categoryId": "6",
+      "title": "Git Feature Branch Workflow",
+      "content": "Feature branches allow work to proceed without directly changing the main branch. Start from an up-to-date base and keep commits focused on related changes. Review staged files before committing.\n\nPush the branch and open a pull request describing the purpose and tests. After merging, update the local base and remove the completed branch when safe. A branch is a reference to a commit, not a separate copy of the entire project.\n\nTry it yourself: Create a small feature branch and inspect its commit history.",
+      "excerpt": "Develop isolated features and integrate reviewed changes.",
+      "authorId": "2",
+      "createdAt": "2026-11-06T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "git switch -c feature/article-list"
+    },
+    {
+      "id": "27",
+      "categoryId": "6",
+      "title": "Writing Meaningful Git Commits",
+      "content": "A commit records a snapshot of staged content. Group changes that belong together and write a message that explains the purpose of the snapshot. Conventional Commits is one useful naming convention.\n\nReview the staged diff to avoid accidentally committing generated files or credentials. Small coherent commits make reviews and debugging easier. Do not confuse committing locally with publishing to a remote.\n\nTry it yourself: Stage a focused change and review it before committing.",
+      "excerpt": "Describe changes clearly and keep the history useful.",
+      "authorId": "3",
+      "createdAt": "2026-11-12T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "git commit -m \"feat: add article search\""
+    },
+    {
+      "id": "28",
+      "categoryId": "6",
+      "title": "Understanding npm Dependencies",
+      "content": "The package manifest describes dependencies and scripts. Development dependencies usually provide tools for building, testing or linting. Runtime dependencies support application functionality, although frontend bundlers may incorporate them into generated assets.\n\nA lockfile records a resolved dependency tree. Commit it for an application so installations can be reproduced more reliably. npm ci is useful for clean installations based on a consistent manifest and lockfile.\n\nTry it yourself: Inspect package.json and identify the role of each dependency.",
+      "excerpt": "Distinguish development tooling, runtime dependencies and lockfiles.",
+      "authorId": "4",
+      "createdAt": "2026-11-18T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "npm install -D eslint"
+    },
+    {
+      "id": "29",
+      "categoryId": "6",
+      "title": "From Development to Production with Vite",
+      "content": "A development server supports quick feedback and source transformations. A production build generates assets intended for deployment, typically including bundled JavaScript and CSS. Project scripts may also run a separate type check.\n\nPreview the generated output to catch basic deployment problems. Client-side routing may require host configuration for direct visits to nested routes. A successful build alone does not prove that every interaction works.\n\nTry it yourself: Build the application and inspect the generated dist directory.",
+      "excerpt": "Understand development servers and optimized frontend builds.",
+      "authorId": "5",
+      "createdAt": "2026-11-24T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "npm run build"
+    },
+    {
+      "id": "30",
+      "categoryId": "6",
+      "title": "Introduction to Continuous Integration",
+      "content": "Continuous integration runs defined checks when changes are submitted. A typical frontend pipeline installs dependencies, checks code and builds the application in a clean environment. This reduces reliance on a single developer machine.\n\nChoose checks that provide useful feedback and keep their configuration in version control. Protect deployment credentials and separate deployment from ordinary checks where appropriate. Passing checks complement rather than replace code review.\n\nTry it yourself: Plan a workflow that runs linting and building on pull requests.",
+      "excerpt": "Automate repeatable quality checks for proposed changes.",
+      "authorId": "6",
+      "createdAt": "2026-11-30T10:00:00Z",
+      "readingTime": 1,
+      "coverCode": "npm ci && npm run lint && npm run build"
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
+      "name": "React",
+      "slug": "react",
+      "color": "#58a6ff"
+    },
+    {
+      "id": "2",
+      "name": "JavaScript",
+      "slug": "javascript",
+      "color": "#f7df1e"
+    },
+    {
+      "id": "3",
+      "name": "TypeScript",
+      "slug": "typescript",
+      "color": "#3178c6"
+    },
+    {
+      "id": "4",
+      "name": "CSS & UI",
+      "slug": "css-ui",
+      "color": "#c084fc"
+    },
+    {
+      "id": "5",
+      "name": "Backend & API",
+      "slug": "backend-api",
+      "color": "#f0883e"
+    },
+    {
+      "id": "6",
+      "name": "DevOps & Tools",
+      "slug": "devops-tools",
+      "color": "#3fb950"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "username": "john_doe",
+      "name": "John Doe",
+      "email": "john.doe@example.com"
+    },
+    {
+      "id": "2",
+      "username": "alex_morgan",
+      "name": "Alex Morgan",
+      "email": "alex.morgan@example.com"
+    },
+    {
+      "id": "3",
+      "username": "maya_chen",
+      "name": "Maya Chen",
+      "email": "maya.chen@example.com"
+    },
+    {
+      "id": "4",
+      "username": "sam_rivera",
+      "name": "Sam Rivera",
+      "email": "sam.rivera@example.com"
+    },
+    {
+      "id": "5",
+      "username": "nina_patel",
+      "name": "Nina Patel",
+      "email": "nina.patel@example.com"
+    },
+    {
+      "id": "6",
+      "username": "leo_kim",
+      "name": "Leo Kim",
+      "email": "leo.kim@example.com"
+    }
+  ],
+  "comments": [
+    {
+      "id": "1",
+      "articleId": "1",
+      "userId": "1",
+      "body": "Great article! I found the explanation of hooks very clear and helpful.",
+      "createdAt": "2024-06-01T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "2",
+      "articleId": "2",
+      "userId": "3",
+      "body": "I tried the exercise and it helped clarify the concept.",
+      "createdAt": "2026-11-07T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "3",
+      "articleId": "3",
+      "userId": "4",
+      "body": "Useful reminder to check edge cases as well as the happy path.",
+      "createdAt": "2026-11-13T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "4",
+      "articleId": "4",
+      "userId": "5",
+      "body": "The practical example makes this easier to understand.",
+      "createdAt": "2026-11-19T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "5",
+      "articleId": "6",
+      "userId": "1",
+      "body": "Useful reminder to check edge cases as well as the happy path.",
+      "createdAt": "2026-11-02T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "6",
+      "articleId": "7",
+      "userId": "2",
+      "body": "The practical example makes this easier to understand.",
+      "createdAt": "2026-11-08T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "7",
+      "articleId": "8",
+      "userId": "3",
+      "body": "I tried the exercise and it helped clarify the concept.",
+      "createdAt": "2026-11-14T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "8",
+      "articleId": "9",
+      "userId": "4",
+      "body": "Useful reminder to check edge cases as well as the happy path.",
+      "createdAt": "2026-11-20T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "9",
+      "articleId": "11",
+      "userId": "6",
+      "body": "I tried the exercise and it helped clarify the concept.",
+      "createdAt": "2026-11-03T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "10",
+      "articleId": "12",
+      "userId": "1",
+      "body": "Useful reminder to check edge cases as well as the happy path.",
+      "createdAt": "2026-11-09T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "11",
+      "articleId": "13",
+      "userId": "2",
+      "body": "The practical example makes this easier to understand.",
+      "createdAt": "2026-11-15T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "12",
+      "articleId": "14",
+      "userId": "3",
+      "body": "I tried the exercise and it helped clarify the concept.",
+      "createdAt": "2026-11-21T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "13",
+      "articleId": "16",
+      "userId": "5",
+      "body": "The practical example makes this easier to understand.",
+      "createdAt": "2026-11-04T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "14",
+      "articleId": "17",
+      "userId": "6",
+      "body": "I tried the exercise and it helped clarify the concept.",
+      "createdAt": "2026-11-10T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "15",
+      "articleId": "18",
+      "userId": "1",
+      "body": "Useful reminder to check edge cases as well as the happy path.",
+      "createdAt": "2026-11-16T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "16",
+      "articleId": "19",
+      "userId": "2",
+      "body": "The practical example makes this easier to understand.",
+      "createdAt": "2026-11-22T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "17",
+      "articleId": "21",
+      "userId": "4",
+      "body": "Useful reminder to check edge cases as well as the happy path.",
+      "createdAt": "2026-11-05T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "18",
+      "articleId": "22",
+      "userId": "5",
+      "body": "The practical example makes this easier to understand.",
+      "createdAt": "2026-11-11T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "19",
+      "articleId": "23",
+      "userId": "6",
+      "body": "I tried the exercise and it helped clarify the concept.",
+      "createdAt": "2026-11-17T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "20",
+      "articleId": "24",
+      "userId": "1",
+      "body": "Useful reminder to check edge cases as well as the happy path.",
+      "createdAt": "2026-11-23T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "21",
+      "articleId": "26",
+      "userId": "3",
+      "body": "I tried the exercise and it helped clarify the concept.",
+      "createdAt": "2026-11-06T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "22",
+      "articleId": "27",
+      "userId": "4",
+      "body": "Useful reminder to check edge cases as well as the happy path.",
+      "createdAt": "2026-11-12T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "23",
+      "articleId": "28",
+      "userId": "5",
+      "body": "The practical example makes this easier to understand.",
+      "createdAt": "2026-11-18T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "24",
+      "articleId": "29",
+      "userId": "6",
+      "body": "I tried the exercise and it helped clarify the concept.",
+      "createdAt": "2026-11-24T12:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "25",
+      "articleId": "1",
+      "userId": "3",
+      "body": "I am going to apply this pattern in my next project.",
+      "createdAt": "2024-06-01T15:00:00Z",
+      "updatedAt": "2024-06-01T17:00:00Z"
+    },
+    {
+      "id": "26",
+      "articleId": "6",
+      "userId": "2",
+      "body": "Thanks for highlighting the distinction between these approaches.",
+      "createdAt": "2026-11-02T15:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "27",
+      "articleId": "11",
+      "userId": "1",
+      "body": "I am going to apply this pattern in my next project.",
+      "createdAt": "2026-11-03T15:00:00Z",
+      "updatedAt": "2026-11-03T17:00:00Z"
+    },
+    {
+      "id": "28",
+      "articleId": "16",
+      "userId": "6",
+      "body": "Thanks for highlighting the distinction between these approaches.",
+      "createdAt": "2026-11-04T15:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "29",
+      "articleId": "21",
+      "userId": "5",
+      "body": "I am going to apply this pattern in my next project.",
+      "createdAt": "2026-11-05T15:00:00Z",
+      "updatedAt": "2026-11-05T17:00:00Z"
+    },
+    {
+      "id": "30",
+      "articleId": "26",
+      "userId": "4",
+      "body": "Thanks for highlighting the distinction between these approaches.",
+      "createdAt": "2026-11-06T15:00:00Z",
+      "updatedAt": null
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
