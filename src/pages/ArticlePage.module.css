@@ -1,0 +1,158 @@
+.article {
+    max-width: var(--article-max-width);
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+}
+
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    margin-bottom: 32px;
+    transition: color var(--transition);
+}
+
+.backLink:hover {
+    color: var(--color-primary);
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.category {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.readingTime {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+.title {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 16px;
+}
+
+.excerpt {
+    font-size: 20px;
+    color: var(--color-text-secondary);
+    margin: 0 0 24px;
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.author > svg {
+    box-sizing: content-box;
+    flex-shrink: 0;
+    padding: 10px;
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text-secondary);
+    border-radius: 50%;
+}
+
+.authorInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 14px;
+}
+
+.date {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+
+.preview {
+    background-color: #010409;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 32px;
+}
+
+.previewHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--color-text-secondary);
+}
+
+.dots {
+    display: flex;
+    gap: 4px;
+}
+
+.dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.red {
+    background-color: #f85149;
+}
+
+.yellow {
+    background-color: #d29922;
+}
+
+.green {
+    background-color: var(--color-primary);
+}
+
+.preview pre {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: #79c0ff;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 24px 0 8px;
+}
+
+.content {
+    font-size: 17px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+    .title {
+        font-size: 28px;
+    }
+
+    .excerpt {
+        font-size: 16px;
+    }
+
+    .content {
+        font-size: 16px;
+    }
+
+    .preview {
+        padding: 16px;
+    }
+
+    .backLink {
+        margin-bottom: 24px;
+    }
+}
