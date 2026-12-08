@@ -31,6 +31,9 @@ function CommentList({
 
     return (
         <div className={styles.list}>
+
+            {/* Ordnet jedem Kommentar seinen Autor und die Bearbeitungsrechte zu. */}
+            
             {comments.map(comment => {
                 const author = users.find(
                     user => user.id === comment.userId

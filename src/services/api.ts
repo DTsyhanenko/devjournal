@@ -10,6 +10,12 @@ export class ApiError extends Error {
     }
 }
 
+/**
+ * Zentrale, generische Funktion für REST-API-Anfragen.
+ * Unterstützt verschiedene HTTP-Methoden und vereinheitlicht
+ * die Behandlung von HTTP-Fehlern.
+ */
+
 export async function fetchApi<T>(
     endpoint: string,
     options?: RequestInit
@@ -22,6 +28,9 @@ export async function fetchApi<T>(
           response.status
       )
     }
+
+    // DELETE-Anfragen können eine leere Antwort zurückgeben.
+    // In diesem Fall darf die Antwort nicht als JSON geparst werden.
 
     if (response.status === 204 || options?.method === 'DELETE') {
         return undefined as T

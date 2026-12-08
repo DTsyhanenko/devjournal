@@ -27,7 +27,14 @@ function HomePage() {
     const [selectedCategory, setSelectedCategory] = useState('all')
     const [currentPage, setCurrentPage] = useState(1)
 
+    // Artikel, Kategorien und Benutzer werden parallel geladen,
+    // um unnötige Wartezeiten durch sequenzielle Anfragen zu vermeiden.
+
     useEffect(() => {
+
+        // Verhindert State-Updates durch veraltete API-Anfragen
+        // nach dem Entfernen der Komponente.
+
         let ignore = false
         async function loadData() {
             try {
@@ -65,11 +72,17 @@ function HomePage() {
         
     }, [])
 
+    // Erstellt eine sortierte Kopie, ohne den ursprünglichen State
+    // zu verändern. Die neuesten Artikel werden zuerst angezeigt.
+
     const sortedArticles = [...articles].sort(
         (a, b) =>
             new Date(b.createdAt).getTime() -
             new Date(a.createdAt).getTime()
     )
+
+    // Kombiniert die Titelsuche mit dem ausgewählten Kategorienfilter.
+    // Die Suche ignoriert Groß- und Kleinschreibung.
 
     const filteredArticles = sortedArticles.filter(article => {
         const matchesSearch = article.title
@@ -83,6 +96,9 @@ function HomePage() {
         return matchesSearch && matchesCategory
     })
 
+    // Berechnet die Pagination anhand der gefilterten Artikel.
+    // Die Ergebnisse werden abgeleitet und nicht separat gespeichert.
+
     const totalPages = Math.ceil(
         filteredArticles.length / ARTICLES_PER_PAGE
     )
@@ -93,6 +109,9 @@ function HomePage() {
         startIndex,
         startIndex + ARTICLES_PER_PAGE
     )
+
+    // Bei Änderungen der Suche oder Kategorie wird die Pagination
+    // zurückgesetzt, um ungültige Seitenzahlen zu vermeiden.
 
     function handleSearchChange(value: string) {
         setSearchQuery(value)

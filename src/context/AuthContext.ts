@@ -8,5 +8,8 @@ interface AuthContextType {
     logout: () => void
 }
 
+// Definiert den global verfügbaren Authentifizierungskontext.
+// Undefined ermöglicht die Erkennung eines fehlenden Providers.
+
 export const AuthContext =
     createContext<AuthContextType | undefined>(undefined)
