@@ -1,13 +1,20 @@
 import { Link, NavLink } from 'react-router'
-import { Terminal, LogIn, Menu, X } from 'lucide-react'
+import { Terminal, LogIn, Menu, X, UserRound, LogOut } from 'lucide-react'
 import { useState } from 'react'
+import { useAuth } from '../../hooks/useAuth'
 import styles from './Header.module.css'
 
 function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
+    const { user, logout } = useAuth()
 
     const closeMenu = () => {
         setIsMenuOpen(false)
+    }
+
+    function handleLogout() {
+        logout()
+        closeMenu()
     }
 
     return (
@@ -39,10 +46,32 @@ function Header() {
                     </NavLink>
                 </nav>
 
-                <NavLink to="/login" className={styles.signIn} onClick={closeMenu}>
-                    <LogIn size={16} aria-hidden="true" />
-                    <span>Sign in</span>
-                </NavLink>
+                {user ? (
+                    <div className={styles.authActions}>
+                        <div className={styles.user}>
+                            <UserRound size={18} aria-hidden="true" />
+                            <span>{user.name}</span>
+                        </div>
+
+                        <button
+                            type="button"
+                            className={styles.signOut}
+                            onClick={handleLogout}
+                        >
+                            <LogOut size={16} aria-hidden="true" />
+                            <span>Sign out</span>
+                        </button>
+                    </div>
+                ) : (
+                    <NavLink
+                        to="/login"
+                        className={styles.signIn}
+                        onClick={closeMenu}
+                    >
+                        <LogIn size={16} aria-hidden="true" />
+                        <span>Sign in</span>
+                    </NavLink>
+                )}
             </div>
 
             
