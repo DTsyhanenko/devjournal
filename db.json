@@ -647,6 +647,14 @@
       "body": "Thanks for highlighting the distinction between these approaches.",
       "createdAt": "2026-11-06T15:00:00Z",
       "updatedAt": null
+    },
+    {
+      "articleId": "10",
+      "userId": "2",
+      "body": "Excellent explanation!",
+      "createdAt": "2026-12-08T13:24:16.618Z",
+      "updatedAt": "2026-12-08T13:24:24.336Z",
+      "id": "F_KsVEh7yk0"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
