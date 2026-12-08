@@ -18,6 +18,9 @@ function CommentForm({
 }: CommentFormProps) {
     const [body, setBody] = useState('')
 
+    // Verhindert leere Kommentare und mehrfache Übermittlungen.
+    // Das Eingabefeld wird erst nach erfolgreicher Speicherung geleert.
+
     async function handleSubmit(
         event: FormEvent<HTMLFormElement>
     ) {
@@ -31,8 +34,8 @@ function CommentForm({
             await onSubmit(body)
             setBody('')
         } catch {
-            // Keep the draft if submission fails.
-            // The parent component displays the error.
+            // Bei einem Fehler bleibt der Textentwurf erhalten.
+            // Die Fehlermeldung wird von der übergeordneten Komponente angezeigt.
         }
     }
 

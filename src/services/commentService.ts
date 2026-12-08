@@ -6,6 +6,9 @@ import type {
     UpdateCommentData
 } from '../types/comment'
 
+// Filtert Kommentare serverseitig anhand der Artikel-ID.
+// Die JSON-Filterstruktur wird für die Verwendung in der URL kodiert.
+
 export function getCommentsByArticleId(
     articleId: string
 ): Promise<Comment[]> {
@@ -17,6 +20,8 @@ export function getCommentsByArticleId(
 
     return fetchApi<Comment[]>(`/comments?_where=${query}`)
 }
+
+// Erstellt einen Kommentar. Die eindeutige ID wird vom Backend erzeugt.
 
 export function createComment(
     data: CreateCommentData
@@ -30,6 +35,8 @@ export function createComment(
     })
 }
 
+// Aktualisiert ausschließlich den Kommentartext und das Bearbeitungsdatum.
+
 export function updateComment(
     id: string,
     data: UpdateCommentData
@@ -42,6 +49,8 @@ export function updateComment(
         body: JSON.stringify(data)
     })
 }
+
+// Löscht einen Kommentar anhand seiner eindeutigen ID.
 
 export function deleteComment(
     id: string

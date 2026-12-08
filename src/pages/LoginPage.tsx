@@ -47,6 +47,9 @@ function LoginPage() {
         }
     }, [])
 
+    // Verarbeitet die Benutzerauswahl ohne Neuladen der Seite.
+    // Nach erfolgreicher Demo-Anmeldung erfolgt die Weiterleitung.
+
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
 
@@ -62,6 +65,8 @@ function LoginPage() {
         login(selectedUser)
         navigate('/', { replace: true })
     }
+
+    // Bereits angemeldete Benutzer werden zur Artikelübersicht umgeleitet.
 
     if (isAuthenticated) {
         return <Navigate to="/" replace />

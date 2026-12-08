@@ -17,6 +17,8 @@ import styles from './ArticlePage.module.css'
 
 function ArticlePage() {
 
+    // Liest die Artikel-ID aus der dynamischen URL.
+
     const { id } = useParams<{ id: string }>()
 
     const [article, setArticle] = useState<Article | null>(null)
@@ -24,6 +26,9 @@ function ArticlePage() {
     const [users, setUsers] = useState<User[]>([])
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
+
+    // Lädt den Artikel und die zugehörigen Metadaten erneut,
+    // sobald sich die Artikel-ID in der URL ändert.
 
     useEffect(() => {
         let ignore = false
@@ -50,6 +55,9 @@ function ArticlePage() {
                     setCategories(categoriesData)
                     setUsers(usersData)
                 }
+
+            // Unterscheidet einen 404-Fehler von allgemeinen API-Fehlern.
+                
             } catch (err) {
                 if (!ignore) {
                     if (err instanceof ApiError && err.status === 404) {

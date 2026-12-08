@@ -24,6 +24,10 @@ function CommentCard({
     onUpdate,
     onDelete
 }: CommentCardProps) {
+
+    // Verwaltet den lokalen Bearbeitungsmodus und einen temporären
+    // Textentwurf unabhängig vom gespeicherten Kommentar.
+
     const [isEditing, setIsEditing] = useState(false)
     const [editBody, setEditBody] = useState(comment.body)
 
@@ -45,6 +49,9 @@ function CommentCard({
         setIsEditing(false)
     }
 
+    // Beendet den Bearbeitungsmodus erst nach erfolgreicher Speicherung.
+    // Bei einem Fehler bleibt der Textentwurf erhalten.
+
     async function handleSubmit(
         event: FormEvent<HTMLFormElement>
     ) {
@@ -58,10 +65,12 @@ function CommentCard({
             await onUpdate(comment.id, editBody)
             setIsEditing(false)
         } catch {
-            // Keep the draft if the update fails.
-            // The parent component displays the error.
+            // Bei einem Fehler bleibt der Textentwurf erhalten.
+            // Die Fehlermeldung wird von der übergeordneten Komponente angezeigt.
         }
     }
+
+    // Fordert eine Bestätigung an, um versehentliches Löschen zu verhindern.
 
     async function handleDelete() {
         const confirmed = window.confirm(

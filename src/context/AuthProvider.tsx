@@ -11,6 +11,10 @@ interface AuthProviderProps {
 const STORAGE_KEY = 'devjournal-user'
 
 function AuthProvider({ children }: AuthProviderProps) {
+
+    // Lazy Initialization: Stellt den gespeicherten Benutzer
+    // beim Initialisieren der Komponente aus dem LocalStorage wieder her.
+
     const [user, setUser] = useState<User | null>(() => {
         try {
             const storedUser = localStorage.getItem(STORAGE_KEY)
@@ -21,12 +25,19 @@ function AuthProvider({ children }: AuthProviderProps) {
         }
     })
 
+    // Der Anmeldestatus wird direkt aus dem Benutzer-State abgeleitet.
+
     const isAuthenticated = user !== null
+
+    // Aktualisiert den globalen Benutzerzustand und speichert
+    // die Demo-Sitzung dauerhaft im Browser.
 
     function login(user: User) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(user))
         setUser(user)
     }
+
+    // Entfernt die gespeicherte Sitzung und setzt den Benutzer-State zurück.
 
     function logout() {
         localStorage.removeItem(STORAGE_KEY)

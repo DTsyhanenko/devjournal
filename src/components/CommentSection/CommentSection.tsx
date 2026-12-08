@@ -36,6 +36,8 @@ function CommentSection({
     const [actionError, setActionError] = useState<string | null>(null)
     const [isSubmitting, setIsSubmitting] = useState(false)
 
+    // Lädt ausschließlich Kommentare des aktuell ausgewählten Artikels.
+
     useEffect(() => {
         let ignore = false
 
@@ -68,6 +70,9 @@ function CommentSection({
         }
     }, [articleId])
 
+    // Erstellt einen Kommentar für den angemeldeten Benutzer.
+    // Der lokale State wird erst nach erfolgreicher API-Anfrage aktualisiert.
+
     async function handleCreateComment(body: string) {
         if (!user || !body.trim() || isSubmitting) {
             throw new Error('Comment action is not available.')
@@ -85,6 +90,8 @@ function CommentSection({
                 updatedAt: null
             })
 
+            // Erzeugt ein neues Array, um den bestehenden State nicht zu mutieren.
+
             setComments(prev => [...prev, newComment])
         } catch {
             setActionError('Failed to create comment.')
@@ -93,6 +100,9 @@ function CommentSection({
             setIsSubmitting(false)
         }
     }
+
+    // Überprüft die Eigentümerschaft und aktualisiert den Kommentar.
+    // Diese clientseitige Prüfung ersetzt keine serverseitige Autorisierung.
 
     async function handleUpdateComment(id: string, body: string) {
         const comment = comments.find(item => item.id === id)
@@ -116,6 +126,9 @@ function CommentSection({
                 updatedAt: new Date().toISOString()
             })
 
+            // Ersetzt gezielt den bearbeiteten Kommentar im State,
+            // während alle übrigen Kommentare unverändert bleiben.
+
             setComments(prev =>
                 prev.map(comment =>
                     comment.id === id
@@ -130,6 +143,8 @@ function CommentSection({
             setIsSubmitting(false)
         }
     }
+
+    // Löscht einen eigenen Kommentar nach erfolgreicher API-Anfrage.
 
     async function handleDeleteComment(id: string) {
         const comment = comments.find(item => item.id === id)
@@ -149,6 +164,8 @@ function CommentSection({
         try {
             await deleteComment(id)
 
+            // Entfernt den gelöschten Kommentar aus dem lokalen State.
+
             setComments(prev =>
                 prev.filter(comment => comment.id !== id)
             )
@@ -158,6 +175,8 @@ function CommentSection({
             setIsSubmitting(false)
         }
     }
+
+    // Zeigt die neuesten Kommentare zuerst an.
 
     const sortedComments = [...comments].sort(
         (a, b) =>
