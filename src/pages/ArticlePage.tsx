@@ -8,6 +8,7 @@ import type { User } from '../types/user'
 import { getArticleById } from '../services/articleService'
 import { getCategories } from '../services/categoryService'
 import { getUsers } from '../services/userService'
+import CommentSection from '../components/CommentSection/CommentSection'
 
 import { ApiError } from '../services/api'
 
@@ -164,6 +165,11 @@ function ArticlePage() {
             <div className={styles.content}>
                 {article.content}
             </div>
+            <CommentSection
+                key={article.id}
+                articleId={article.id}
+                users={users}
+            />
         </article>
     )
 }

@@ -10,14 +10,21 @@ export class ApiError extends Error {
     }
 }
 
-export async function fetchApi<T>(endpoint: string): Promise<T> {
-    const response = await fetch(`${API_URL}${endpoint}`)
+export async function fetchApi<T>(
+    endpoint: string,
+    options?: RequestInit
+): Promise<T> {
+    const response = await fetch(`${API_URL}${endpoint}`, options)
 
     if (!response.ok) {
       throw new ApiError(
           `API request failed: ${response.status}`,
           response.status
       )
+    }
+
+    if (response.status === 204 || options?.method === 'DELETE') {
+        return undefined as T
     }
 
     return response.json()
